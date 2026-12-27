@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=66.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opnsense-xml-auditor"
+version = "0.3.0"
+description = "Security auditing CLI tool for OPNsense config.xml files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Duong Minh Quan", email = "112812954+minhquan11r@users.noreply.github.com"},
+]
+maintainers = [
+    {name = "Duong Minh Quan", email = "112812954+minhquan11r@users.noreply.github.com"},
+]
+keywords = ["opnsense", "firewall", "security", "audit", "xml", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Topic :: System :: Networking :: Firewalls",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/minhquan11r/opnsense-xml-auditor"
+Repository = "https://github.com/minhquan11r/opnsense-xml-auditor"
+Issues = "https://github.com/minhquan11r/opnsense-xml-auditor/issues"
+
+[project.scripts]
+opnsense-xml-auditor = "opnsense_xml_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

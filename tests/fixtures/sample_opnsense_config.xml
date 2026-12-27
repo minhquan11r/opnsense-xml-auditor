@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<opnsense>
+  <system><ssh><enabled>enabled</enabled></ssh><user><name>root</name><password>[REDACTED]</password></user></system>
+  <filter>
+    <rule><interface>wan</interface><type>pass</type><source><any/></source><destination><any/></destination><descr>INSECURE WAN ALLOW ANY</descr></rule>
+    <rule><interface>wg0</interface><type>pass</type><source><any/></source><destination><any/></destination><descr>INSECURE WG0 ALLOW ANY</descr></rule>
+  </filter>
+  <nat><!-- MISSING NAT DNS REDIRECT PORT 53 --></nat>
+  <sysctl><item><tunable>net.isr.dispatch</tunable><value>deferred</value></item></sysctl>
+  <OPNsense><proxy><general><enabled>0</enabled></general></proxy></OPNsense>
+</opnsense>
